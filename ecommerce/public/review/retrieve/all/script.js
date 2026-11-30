@@ -1,4 +1,5 @@
-// TODO: Implement the necessary code to retrieve and
+// TODO: Implement the necessary code to retrieve data and displaying the stars
+
 // display all reviews for a product, along with their comments.
 document.addEventListener("DOMContentLoaded", () => {
     const token = localStorage.getItem("token");

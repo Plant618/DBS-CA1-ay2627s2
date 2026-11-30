@@ -98,7 +98,7 @@ CREATE TABLE public.comment (
     -- If review is deleted, comments also deleted
     CONSTRAINT fk_review_id FOREIGN KEY (review_id) REFERENCES public.review(id) ON DELETE CASCADE, 
 
-        -- Checks that parent comment belongs to the same review 
+    -- Checks that parent comment belongs to the same review 
     -- If parent comment is deleted comments also deleted
     CONSTRAINT fk_parent_comment FOREIGN KEY (parent_comment_id, review_id) REFERENCES public.comment(id, review_id) ON DELETE CASCADE, 
 

@@ -1,0 +1,410 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(135deg, #0f4c75, #1b6ca8);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.nav-icon { font-size: 1.4rem; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-welcome {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.88rem;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-link:hover { background: rgba(255,255,255,0.15); }
+
+.btn-logout {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg, #1b6ca8, #2c7a7b);
+  padding: 36px 32px;
+  color: #fff;
+}
+
+.page-header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+/* Main */
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+/* Back Button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(226, 226, 226);
+  color: black;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-btn:hover { 
+  background: rgb(208, 208, 208); 
+}
+
+/* ========================================
+   REVIEW CARD CONTAINER
+======================================== */
+
+.card-container {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 320px), 1fr)
+    );
+
+    gap: 24px;
+
+    width: 100%;
+    margin: 10px auto 0;
+}
+
+
+/* ========================================
+   INDIVIDUAL REVIEW CARD
+======================================== */
+
+.card {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    padding: 25px;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+
+    position: relative; 
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #c5dff2;
+
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ========================================
+   CARD HEADING
+======================================== */
+
+.card-heading {
+    text-align: left;
+    margin-bottom: 0;
+}
+
+
+/* Product Icon and Edit Button */
+.card-top {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* ========================================
+   EDIT REVIEW BUTTON
+======================================== */
+.edit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: #edf6ff;
+    color: #0878c9;
+
+    border: 1px solid #d7eafb;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 1.2rem;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-icon i {
+    font-size: 1.2rem;
+}
+
+.edit-icon:hover {
+    background: #0878c9;
+    color: #fff;
+    border-color: #0878c9;
+}
+
+/* ========================================
+   PRODUCT INFORMATION
+======================================== */
+
+.card-heading h2 {
+    color: #174d70;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    line-height: 1.4;
+    margin-bottom: 9px;
+
+    overflow-wrap: anywhere;
+}
+
+.card-heading p {
+    color: #8795a5;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   RATING SECTION
+======================================== */
+
+.rating-container {
+    margin-top: 22px;
+    padding: 17px 0;
+
+    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.rating-container h3,
+.review-content h3 {
+    color: #334155;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 1.6rem;
+    color: #f5b82e;
+    margin: 0;
+}
+
+.rating .star {
+    cursor: default;
+    color: #f5b82e;
+}
+
+.rating .star.active {
+    opacity: 1;
+}
+
+
+/* ========================================
+   REVIEW TEXT SECTION
+======================================== */
+
+.review-content {
+    margin-top: 20px;
+}
+
+.review-content h3 {
+    margin-bottom: 10px;
+}
+
+.review-text {
+    display: block;
+
+    background: #f7f9fc;
+
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+
+    padding: 13px 15px;
+
+    color: #64748b;
+
+    font-size: 0.88rem;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* ========================================
+   CARD FOOTER
+======================================== */
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid #edf0f4;
+    margin-top: 22px;
+}
+
+.updated-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+.updated-info i {
+    font-size: 1.1rem;
+    color: #8ca4b8;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 25px 25px 45px;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 280px), 1fr)
+        );
+    }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .main-content {
+        padding: 22px 18px 40px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .card-heading h2 {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .card {
+        padding: 18px;
+    }
+
+    .edit-icon {
+        padding: 7px 9px;
+        font-size: 0.75rem;
+    }
+}
