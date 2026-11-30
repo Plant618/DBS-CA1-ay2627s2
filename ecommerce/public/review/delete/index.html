@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Review</title>
+    <link rel="stylesheet" href="/review/update/style.css"/>
+    <!-- For icons -->
+	<link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+
+    <script src="/review/update/script.js" defer></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">💧</span>
+            <span>HydroMax Shop</span>
+        </div>
+        <div class="nav-links">
+            <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+            <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+            <a href="/review/create" class="nav-link">Write a Review</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-inner">
+            <h1>Delete Review</h1>
+            <p>Remove your review on our product</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <button class="back-btn" onclick="history.back()">
+            <i class='bx bx-arrow-back'></i>
+            Back
+        </button>
+
+        <!-- Review form -->
+        <form class="card" id="deleteReviewForm">
+
+            <!-- Review header -->
+            <div class="card-heading">
+                <div class="review-icon">
+                    <i class='bx bx-trash'></i>
+                </div>
+
+                <h2>Delete your review for product name here</h2>
+            </div>
+
+            <!-- Review ID -->
+            <div class="form-group">
+                <label for="reviewId">Review ID</label>
+
+                <input type="number" id="reviewId" name="reviewId" placeholder="Enter review ID" min="1" required>
+            </div>  
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <i class='bx bx-send'></i>
+                Delete Review
+            </button>
+
+            <p class="form-footer">
+                Thank you for supporting HydroMax Shop!
+            </p>
+
+        </form>
+        
+    </main>
+
+</body>
+</html>
