@@ -64,12 +64,9 @@ CREATE TABLE public.sale_order_item (
     CONSTRAINT fk_sale_order_item_product FOREIGN KEY (product_id) REFERENCES public.product(id)
 );
 
--- ===============================================
+-- ============================================
 -- CREATE Review and Comment Tables (Newly added)
--- ===============================================
-
--- TODO: Not checked yet (make separate function to check) member that posted the review cannot make top level comments
-
+-- ============================================
 CREATE TABLE public.review (
 	id SERIAL PRIMARY KEY, 
 	member_id INT NOT NULL, 
@@ -78,12 +75,15 @@ CREATE TABLE public.review (
 	text TEXT NOT NULL, 
 	last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
 
-    CONSTRAINT fk_member_id FOREIGN KEY (member_id) REFERENCES public.member(id), 
-
-    CONSTRAINT fk_product_id FOREIGN KEY (product_id) REFERENCES public.product(id), 
+-- If member_id is updated auto update 
+-- If member is deleted (member_id is deleted) auto delete
+CONSTRAINT fk_member_id FOREIGN KEY (member_id) REFERENCES public.member(id) ON UPDATE CASCADE ON DELETE CASCADE, 
+-- If product_id is updated auto update 
+-- If product is deleted (product_id is deleted) auto delete
+CONSTRAINT fk_product_id FOREIGN KEY (product_id) REFERENCES public.product(id) ON UPDATE CASCADE ON DELETE CASCADE, 
 	
-    -- Checks that 1 member only has 1 review for 1 product
-    UNIQUE (member_id, product_id) 
+-- Checks that 1 member only has 1 review for 1 product
+UNIQUE (member_id, product_id) 
 );
 
 CREATE TABLE public.comment (
@@ -93,16 +93,19 @@ CREATE TABLE public.comment (
 	member_id INT NOT NULL, 
 	text TEXT NOT NULL, 
 
-    CONSTRAINT fk_member_id FOREIGN KEY (member_id) REFERENCES public.member(id), 
-        
-    -- If review is deleted, comments also deleted
-    CONSTRAINT fk_review_id FOREIGN KEY (review_id) REFERENCES public.review(id) ON DELETE CASCADE, 
+-- If member_id is updated auto update 
+-- If member is deleted (member_id is deleted) auto delete
+CONSTRAINT fk_member_id FOREIGN KEY (member_id) REFERENCES public.member(id) ON DELETE CASCADE ON UPDATE CASCADE, 
+	
+	-- If review_id is updated, auto update
+-- If review is deleted, comments also deleted
+CONSTRAINT fk_review_id FOREIGN KEY (review_id) REFERENCES public.review(id) ON DELETE CASCADE ON UPDATE CASCADE, 
 
-    -- Checks that parent comment belongs to the same review 
-    -- If parent comment is deleted comments also deleted
-    CONSTRAINT fk_parent_comment FOREIGN KEY (parent_comment_id, review_id) REFERENCES public.comment(id, review_id) ON DELETE CASCADE, 
+	-- Checks that parent comment belongs to the same review 
+-- If parent comment is deleted comments also deleted
+-- If parent_comment_id is updated auto update
+CONSTRAINT fk_parent_comment FOREIGN KEY (parent_comment_id, review_id) REFERENCES public.comment(id, review_id) ON DELETE CASCADE ON UPDATE CASCADE, 
 
-    -- Needed for the composite foreign key
-    CONSTRAINT unique_comment_review UNIQUE (id, review_id) 
-);
+-- Needed for the composite foreign key
+CONSTRAINT unique_comment_review UNIQUE (id, review_id) );
 
