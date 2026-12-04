@@ -1,6 +1,4 @@
-// TODO: Implement the necessary code to retrieve data and displaying the stars
 
-// display all reviews for a product, along with their comments.
 document.addEventListener("DOMContentLoaded", async () => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -13,8 +11,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Fetch all reviews 
     const reviews = await getReviews(token);
 
+    // Filter by current member
+    const currMemberId = localStorage.getItem("memberId");
+
+    let filteredReviews = filterReviews(reviews, currMemberId)
+
     // Display the reviews 
-    displayReviews(reviews);
+    displayReviews(filteredReviews);
 
 });
 
@@ -165,4 +168,8 @@ function displayReviews(reviews) {
 
     document.getElementById("cardContainer").innerHTML = tempHTML;
 
+}
+
+function filterReviews(reviews, memberId) {
+    return reviews.filter(review => review.memberId == memberId);
 }

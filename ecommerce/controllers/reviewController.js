@@ -52,6 +52,9 @@ module.exports.createReviews = function (req, res) {
             } else if (errorMessage == `Product with product id (${product_id}) not found`) {
                 return res.status(404).json({ error: error.message });
 
+            } else if (errorMessage == `Member with member id (${member_id}) has not purchased product with product id (${product_id})`) {
+                return res.status(403).json({ error: error.message });
+
             } else if (error.code === "22P02") {
                 return res.status(400).json({ error: "Invalid parameter datatype." });
         
