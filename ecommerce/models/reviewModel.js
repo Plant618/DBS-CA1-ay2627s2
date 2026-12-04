@@ -1,12 +1,32 @@
 const { query } = require("../config/database");
 
 // GET ALL REVIEW 
-module.exports.getAllReviews = function getAllReviews() {
-    const sql = 'SELECT * FROM get_reviews()';
-    return query(sql).then(function (result) {
-        const rows = result.rows;
+// module.exports.getAllReviews = function getAllReviews() {
+//     const sql = 'SELECT * FROM get_reviews()';
+//     return query(sql).then(function (result) {
+//         const rows = result.rows;
+//         console.log("DATABASE RESULT:", result.rows);
 
-        return rows;
+//         return rows;
+//     });
+// };
+
+module.exports.getAllReviews = function getAllReviews() {
+    // ::TEXT - To cast as string (so it doesn't get affected by database.js config)
+    const sql = `
+        SELECT
+            id,
+            member_id,
+            product_id,
+            rating,
+            text,
+            last_updated::TEXT AS last_updated
+        FROM get_reviews()
+    `;
+
+    return query(sql).then(result => {
+        console.log("DATABASE RESULT:", result.rows);
+        return result.rows;
     });
 };
 
