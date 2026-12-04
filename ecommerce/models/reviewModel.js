@@ -18,6 +18,7 @@ module.exports.getAllReviews = function getAllReviews() {
             id,
             member_id,
             product_id,
+            product_name,
             rating,
             text,
             last_updated::TEXT AS last_updated
@@ -25,7 +26,6 @@ module.exports.getAllReviews = function getAllReviews() {
     `;
 
     return query(sql).then(result => {
-        console.log("DATABASE RESULT:", result.rows);
         return result.rows;
     });
 };

@@ -112,7 +112,7 @@ function displayReviews(reviews) {
                     </div>
 
                     <h2>Review ID: ${currentReview.id}</h2>
-                    <p>Product Name: ${currentReview.productId}</p>
+                    <p>Product Name: ${currentReview.productName}</p>
                 </div>
 
                 <div>
