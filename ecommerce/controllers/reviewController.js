@@ -19,15 +19,15 @@ module.exports.getAllReviews = async (req, res) => {
 // Create reviews
 // ----------------------------------------------------
 module.exports.createReviews = function (req, res) {
-    const member_id = Number(req.body.member_id);
-    const product_id = Number(req.body.product_id);
+    const member_id = req.user.id;
+    const product_id = Number(req.body.productId);
     const rating = Number(req.body.rating);
     const text = req.body.text;
 
     return reviewModel
         .createReviews(member_id, product_id, rating, text)
         .then(function () {
-            return res.sendStatus(201);
+            return res.status(201).json({ success: true, message: "Review created successfully!"});
         })
         .catch(function (error) {
             console.error(error);
@@ -68,15 +68,15 @@ module.exports.createReviews = function (req, res) {
 // Update reviews
 // ----------------------------------------------------
 module.exports.updateReviews = function (req, res) {
-    const review_id = Number(req.body.review_id);
-    const member_id = Number(req.body.member_id);
+    const review_id = Number(req.body.reviewId);
+    const member_id = req.user.id;
     const rating = Number(req.body.rating);
     const text = req.body.text;
 
     return reviewModel
         .updateReviews(review_id, member_id, rating, text)
         .then(function () {
-            return res.status(200).json({ msg: "Review updated successfully!" });
+            return res.status(200).json({ success: true, message: "Review updated successfully!" });
         })
         .catch(function (error) {
             console.error(error);
@@ -117,13 +117,13 @@ module.exports.updateReviews = function (req, res) {
 // Delete reviews
 // ----------------------------------------------------
 module.exports.deleteReviews = function (req, res) {
-    const review_id = Number(req.body.review_id);
-    const member_id = Number(req.body.member_id);
+    const review_id = Number(req.body.reviewId);
+    const member_id = req.user.id;
 
     return reviewModel
         .deleteReviews(review_id, member_id)
         .then(function () {
-            return res.status(200).json({ msg: "Review deleted successfully" });
+            return res.status(200).json({ success: true, message: "Review deleted successfully" });
         })
         .catch(function (error) {
             console.error(error);

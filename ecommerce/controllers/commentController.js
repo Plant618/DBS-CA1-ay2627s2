@@ -19,15 +19,15 @@ module.exports.getAllComments = async (req, res) => {
 // Create comments
 // ----------------------------------------------------
 module.exports.createComments = function (req, res) {
-    const member_id = Number(req.body.member_id);
-    const review_id = Number(req.body.review_id);
-    const parent_comment_id = req.body.parent_comment_id;
+    const member_id = req.user.id;
+    const review_id = Number(req.body.reviewId);
+    const parent_comment_id = req.body.parentCommentId;
     const text = req.body.text;
 
     return commentModel
         .createComments(review_id, parent_comment_id, member_id, text)
         .then(function () {
-            return res.sendStatus(201);
+            return res.sendStatus(201).json({ success: true, message: "Comment created successfully!"});
         })
         .catch(function (error) {
             console.error(error);
@@ -71,13 +71,13 @@ module.exports.createComments = function (req, res) {
 // Delete comments
 // ----------------------------------------------------
 module.exports.deleteComments = function (req, res) {
-    const comment_id = Number(req.body.comment_id);
-    const member_id = Number(req.body.member_id);
+    const comment_id = Number(req.body.commentId);
+    const member_id = req.user.id;
 
     return commentModel
         .deleteComments(comment_id, member_id)
         .then(function () {
-            return res.status(200).json({ msg: "Comment deleted successfully" });
+            return res.status(200).json({ message: "Comment deleted successfully" });
         })
         .catch(function (error) {
             console.error(error);

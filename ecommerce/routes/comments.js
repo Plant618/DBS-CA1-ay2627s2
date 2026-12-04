@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const commentController = require("../controllers/commentController");
+const { verifyToken } = require("../middleware/auth");
 
-router.get("/", commentController.getAllComments);
-router.post("/", commentController.createComments);
-router.delete("/", commentController.deleteComments);
+router.get("/", verifyToken, commentController.getAllComments);
+router.post("/", verifyToken, commentController.createComments);
+router.delete("/", verifyToken, commentController.deleteComments);
 
 module.exports = router;
