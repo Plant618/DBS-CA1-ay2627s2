@@ -21,6 +21,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
+// Refreshes data when back button clicked
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
 function logout() {
 	localStorage.clear();
 	window.location.href = "/auth/login";

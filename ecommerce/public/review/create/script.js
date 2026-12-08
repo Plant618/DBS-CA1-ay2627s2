@@ -1,4 +1,3 @@
-// TODO: Implement the necessary code for create review functionality
 
 document.addEventListener("DOMContentLoaded", () => {
     const token = localStorage.getItem("token");
