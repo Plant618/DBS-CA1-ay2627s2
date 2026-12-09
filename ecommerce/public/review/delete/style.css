@@ -1,0 +1,29 @@
+
+/* Toast */
+.message {
+    visibility: hidden;
+    min-width: 250px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    position: fixed;
+    z-index: 9999;
+    top: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.message.success {
+    background-color: #28a745;
+}
+
+.message.error {
+    background-color: #dc3545;
+}
+
+.message.show {
+    visibility: visible;
+    opacity: 1;
+}
