@@ -7,7 +7,7 @@ const commentModel = require("../models/commentModel");
 module.exports.getAllComments = async (req, res) => {
     try {
         const comment = await commentModel.getAllComments();
-        res.status(200).json({ success: true, comment });
+        res.status(200).json({ success: true, comments: comment });
 
     } catch (err) {
         console.error(err);

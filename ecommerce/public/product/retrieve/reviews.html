@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Individual Product – HydroMax Shop</title>
+  <!-- For stars -->
+	<link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+
+  <link rel="stylesheet" href="/product/retrieve/style.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <a href="/review/create" class="nav-link">Write a Review</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Retrieve Single Product</h1>
+      <p>View reviews and comments</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <button class="back-btn" onclick="history.back()">
+        <i class='bx bx-arrow-back'></i>
+        Back
+    </button>
+
+    <!-- Message -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- Product Details -->
+    <section id="productDetails">
+      <p>Loading product...</p>
+    </section>
+
+    <!-- Product Reviews -->
+    <section class="product-reviews">
+      <h2>Customer Reviews</h2>
+      <div id="reviewsContainer">
+        Loading reviews...
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/product/retrieve/script.js"></script>
+</body>
+</html>
