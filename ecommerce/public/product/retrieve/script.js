@@ -1,4 +1,6 @@
 let allProducts = [];
+let selectedCommentId = null;
+let selectedReviewId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   const username = localStorage.getItem("username") || "User";
@@ -30,8 +32,55 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2. Send a POST request to /api/comment/create
 // 3. Display a success or error message
 // =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
+async function createComments() {
+    const token = localStorage.getItem("token");
+    // Get form data  
+    const commentText = document.getElementById("commentText").value;
+
+    const data = {
+        text: commentText, 
+        parentCommentId: selectedCommentId, 
+        reviewId: selectedReviewId
+    };
+
+    console.log(data)
+
+	try {
+		const url = "/api/comment/create";
+
+		const response = await fetch(url, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json', 
+				Authorization: `Bearer ${token}`
+			},
+			body: JSON.stringify(data)
+		});
+
+		const result = await response.json();
+
+		if (!response.ok) {
+        	// Show error message
+        	showToast(result.error || "Failed to create comment.", "error");
+            closeForm();
+
+		} else {
+			// Show success message
+ 	       	showToast("Comment created successfully!", "success");
+
+            document.getElementById("commentText").value = "";
+            closeForm();
+            await loadAllComments();
+
+		}
+
+		// Clear form
+        document.getElementById("commentText").value = "";
+
+	} catch (err) {
+        console.error("Error creating comment:", err);
+        showToast("Something went wrong. Please try again.", "error");
+	}
 }
 
 // =============================================================
@@ -252,6 +301,13 @@ function displayReviews(reviews) {
                 <p>Review Text: ${review.text}</p>
             </div>
 
+            <button
+                type="button"
+                class="btn-comment"
+                onclick="openCommentForm(null, ${review.id})">
+                Write a Comment
+            </button>
+
             <div class="review-footer">
                 <span><i class="bx bx-message-rounded"></i> Comments</span>
             </div>
@@ -321,7 +377,6 @@ function displayAllComments(allComments) {
     });
 }
 
-
 function renderComment(comment, allComments) {
 
     const replies = allComments.filter(c => {
@@ -355,7 +410,7 @@ function renderComment(comment, allComments) {
                 <button
                     type="button"
                     class="btn-reply"
-                    onclick="toggleReplyForm(${comment.id})">
+                    onclick="openCommentForm(${comment.id}, ${comment.reviewId})">
                     Reply
                 </button>
 
@@ -369,27 +424,6 @@ function renderComment(comment, allComments) {
                 ` : ""}
 
             </div>
-
-            <form
-                id="reply-form-${comment.id}"
-                class="reply-form"
-                style="display: none;"
-                onsubmit="return createComment(
-                    ${comment.review_id ?? comment.reviewId},
-                    ${comment.id}
-                )">
-
-                <textarea
-                    id="reply-input-${comment.id}"
-                    placeholder="Write a reply..."
-                    required
-                ></textarea>
-
-                <button type="submit" class="btn-comment">
-                    Post Reply
-                </button>
-
-            </form>
 
             ${replies.length > 0 ? `
                 <div class="replies">
@@ -440,4 +474,42 @@ function displayStarRating(rating) {
     return `<div class="rating">${stars}</div>`;
 }
 
+// Open comment popup
+function openCommentForm(commentID, reviewID) {
+    selectedCommentId = commentID;
+    selectedReviewId = reviewID;
 
+    console.log('Comment id: ' + selectedCommentId);
+    console.log('Review id: ' + selectedReviewId);
+
+    const popup = document.getElementById("createCommentForm");
+    popup.style.display = "flex";
+}
+
+// Close comment popup
+function closeForm() {
+    const popup = document.getElementById("createCommentForm");
+    popup.style.display = "none";
+    selectedCommentId = null;
+    selectedReviewId = null;
+}
+
+function showToast(msg, type) {
+    const el = document.getElementById("message2");
+
+    el.textContent = msg;
+
+    if (type === "error") {
+        el.className = "message2 error";
+    } else {
+        el.className = "message2 success";
+    }
+
+    // Show the toast
+    el.classList.add("show");
+
+    // Hide the toast after 3 seconds
+    setTimeout(() => {
+        el.classList.remove("show");
+    }, 3000);
+}

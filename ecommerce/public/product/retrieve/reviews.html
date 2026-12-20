@@ -57,6 +57,34 @@
       </div>
     </section>
 
+    <!-- Create Comment Popup -->
+    <div class="form-popup" id="createCommentForm">
+        <form class="form-container">
+
+            <h1>Create a Comment</h1>
+
+            <label for="commentText">Your Comment</label>
+
+            <textarea
+                id="commentText"
+                name="commentText"
+                placeholder="Share your thoughts..."
+                required
+            ></textarea>
+
+            <button type="button" class="btn" onclick="createComments()">
+                Post Comment
+            </button>
+
+            <button type="button" class="btn cancel" onclick="closeForm()">
+                Cancel
+            </button>
+
+        </form>
+    </div>
+
+    <div id="message2" class="message2"></div>
+
   </main>
 
   <footer class="footer">

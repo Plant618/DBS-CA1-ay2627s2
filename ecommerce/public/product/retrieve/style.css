@@ -764,3 +764,170 @@ body {
     margin-bottom: 12px;
 }
 
+/* Create comment form */
+#createCommentForm {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+
+    z-index: 99999;
+
+    /* Perfect center */
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Popup box */
+#createCommentForm .form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+
+    background: white;
+    border-radius: 16px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+
+    animation: popupFadeIn 0.25s ease;
+}
+
+/* Heading */
+.form-container h1 {
+    font-size: 1.5rem;
+    color: #1a1a2e;
+    margin-bottom: 25px;
+}
+
+/* Heading underline */
+.form-container h1::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #1b6ca8, #2c7a7b);
+}
+
+/* Label */
+.form-container label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Textarea */
+.form-container textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px;
+
+    border: 1.5px solid #dbe2ea;
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    resize: vertical;
+    outline: none;
+}
+
+.form-container textarea:focus {
+    border-color: #1b6ca8;
+    box-shadow: 0 0 0 3px rgba(27, 108, 168, 0.12);
+}
+
+/* Buttons */
+.form-container .btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Post button */
+.form-container .btn:not(.cancel) {
+    background: linear-gradient(135deg, #1b6ca8, #2c7a7b);
+    color: white;
+}
+
+.form-container .btn:not(.cancel):hover {
+    opacity: 0.9;
+}
+
+/* Cancel button */
+.form-container .cancel {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.form-container .cancel:hover {
+    background: #e2e8f0;
+}
+
+/* Animation */
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #createCommentForm .form-container {
+        padding: 22px;
+    }
+}
+
+/* Toast */
+.message2 {
+    visibility: hidden;
+    min-width: 250px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white; 
+    text-align: center;
+    position: fixed;
+    z-index: 9999;
+    top: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.message2.success {
+    background-color: #28a745;
+}
+
+.message2.error {
+    background-color: #dc3545;
+}
+
+.message2.show {
+    visibility: visible;
+    opacity: 1;
+}

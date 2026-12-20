@@ -21,13 +21,18 @@ module.exports.getAllComments = async (req, res) => {
 module.exports.createComments = function (req, res) {
     const member_id = req.user.id;
     const review_id = Number(req.body.reviewId);
-    const parent_comment_id = req.body.parentCommentId;
+    let parent_comment_id = req.body.parentCommentId;
+
+    if (parent_comment_id != null) {
+        parent_comment_id = Number(parent_comment_id);
+    }
+
     const text = req.body.text;
 
     return commentModel
         .createComments(review_id, parent_comment_id, member_id, text)
         .then(function () {
-            return res.sendStatus(201).json({ success: true, message: "Comment created successfully!"});
+            return res.status(201).json({ success: true, message: "Comment created successfully!"});
         })
         .catch(function (error) {
             console.error(error);

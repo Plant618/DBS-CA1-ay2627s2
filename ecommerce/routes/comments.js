@@ -4,7 +4,7 @@ const commentController = require("../controllers/commentController");
 const { verifyToken } = require("../middleware/auth");
 
 router.get("/", verifyToken, commentController.getAllComments);
-router.post("/", verifyToken, commentController.createComments);
+router.post("/create", verifyToken, commentController.createComments);
 router.delete("/", verifyToken, commentController.deleteComments);
 
 module.exports = router;
