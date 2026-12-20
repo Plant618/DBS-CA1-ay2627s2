@@ -1,6 +1,7 @@
 let allProducts = [];
 let selectedCommentId = null;
 let selectedReviewId = null;
+let selectedDeleteCommentId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   const username = localStorage.getItem("username") || "User";
@@ -90,8 +91,58 @@ async function createComments() {
 // 2. Send a DELETE request to /api/comment/delete
 // 3. Display a success or error message
 // =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
+async function deleteComment(confirmDelete = false, commentId = null) {
+
+    // Show delete popup
+    if (!confirmDelete) {
+        selectedDeleteCommentId = commentId;
+        document.getElementById("deleteConfirmPopup").style.display = "flex";
+        return;
+    }
+
+    if (selectedDeleteCommentId === null) {
+        return;
+    }
+
+    const data = {
+        commentId: selectedDeleteCommentId
+    };  
+
+    const token = localStorage.getItem("token");
+
+    try {
+		const url = "/api/comment/delete";
+
+		const response = await fetch(url, {
+			method: 'DELETE',
+			headers: {
+				'Content-Type': 'application/json', 
+				Authorization: `Bearer ${token}`
+			},
+			body: JSON.stringify(data)
+		});
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showToast(result.error || "Failed to delete comment.", "error");
+            closeDeletePopup();
+            return;
+        }
+
+        closeDeletePopup();
+
+        showToast("Comment deleted successfully!", "success");
+
+        await loadAllComments();
+
+    } catch (error) {
+        console.error("Delete comment error:", error);
+
+        showToast("Something went wrong. Please try again.", "error");
+
+        closeDeletePopup();
+    }
 }
 
 async function loadProducts() {
@@ -418,7 +469,7 @@ function renderComment(comment, allComments) {
                     <button
                         type="button"
                         class="btn-delete-comment"
-                        onclick="deleteComment(${comment.id})">
+                        onclick="deleteComment(false, ${comment.id})">
                         Delete
                     </button>
                 ` : ""}
@@ -512,4 +563,10 @@ function showToast(msg, type) {
     setTimeout(() => {
         el.classList.remove("show");
     }, 3000);
+}
+
+// Close delete comment popup
+function closeDeletePopup() {
+    document.getElementById("deleteConfirmPopup").style.display = "none";
+    selectedDeleteCommentId = null;
 }
