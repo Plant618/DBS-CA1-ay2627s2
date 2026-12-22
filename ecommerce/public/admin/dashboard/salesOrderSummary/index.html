@@ -106,9 +106,9 @@
 
         <div class="filter-grid">
 
-          <!-- Start Date -->
+          <!-- Start Date (sale order) -->
           <div class="filter-group">
-            <label class="filter-label">Start Date</label>
+            <label class="filter-label">Start Date (Sale order)</label>
             <input
               type="date"
               id="startDate"
@@ -116,9 +116,9 @@
             />
           </div>
 
-          <!-- End Date -->
+          <!-- End Date (sale order) -->
           <div class="filter-group">
-            <label class="filter-label">End Date</label>
+            <label class="filter-label">End Date (Sale order)</label>
             <input
               type="date"
               id="endDate"
@@ -126,7 +126,7 @@
             />
           </div>
 
-          <!-- Product Category -->
+          <!-- Product Category (product type) -->
           <div class="filter-group">
             <label class="filter-label">Product Category</label>
             <select id="productCategory" class="filter-input">
@@ -147,25 +147,24 @@
             </select>
           </div>
 
-          <!-- Sort By -->
+          <!-- Start Date (DOB) -->
           <div class="filter-group">
-            <label class="filter-label">Sort By</label>
-            <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
-            </select>
+            <label class="filter-label">Start Date (DOB)</label>
+            <input
+              type="date"
+              id="startDateDOB"
+              class="filter-input"
+            />
           </div>
 
-          <!-- Gender (bonus filter) -->
+          <!-- End Date (DOB) -->
           <div class="filter-group">
-            <label class="filter-label">Gender</label>
-            <select id="genderFilter" class="filter-input">
-              <option value="">All Genders</option>
-              <option value="M">Male</option>
-              <option value="F">Female</option>
-            </select>
+            <label class="filter-label">End Date (DOB)</label>
+            <input
+              type="date"
+              id="endDateDOB"
+              class="filter-input"
+            />
           </div>
 
           <!-- Status Filter -->
@@ -176,6 +175,66 @@
               <option value="COMPLETED">Completed</option>
               <option value="PACKING">Packing</option>
               <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+
+          <!-- Sale order item min quantity -->
+          <div class="filter-group">
+            <label class="filter-label">Min Quantity</label>
+            <input
+              type="number"
+              id="minQuantity"
+              class="filter-input"
+            />
+          </div>
+
+          <!-- Sale order item max quantity -->
+          <div class="filter-group">
+            <label class="filter-label">Max Quantity</label>
+            <input
+              type="number"
+              id="maxQuantity"
+              class="filter-input"
+            />
+          </div>
+
+          <!-- Country -->
+          <div class="filter-group">
+            <label class="filter-label">Country</label>
+            <input
+              type="text"
+              id="country"
+              class="filter-input"
+            />
+          </div>
+
+          <!-- Sort By -->
+          <div class="filter-group">
+              <label class="filter-label">Sort By</label>
+              <select id="sortBy" class="filter-input">
+                  <option value="order_date">Order Date</option>
+                  <option value="total_amount">Total Amount</option>
+                  <option value="customer_name">Customer Name</option>
+                  <option value="status">Status</option>
+              </select>
+          </div>
+
+          <!-- Sort Order -->
+          <div class="filter-group">
+              <label class="filter-label">Sort Order</label>
+              <select id="sortOrder" class="filter-input">
+                  <option value="DESC">Descending</option>
+                  <option value="ASC">Ascending</option>
+              </select>
+          </div>
+
+          <!-- Gender -->
+          <div class="filter-group">
+            <label class="filter-label">Gender</label>
+            <select id="genderFilter" class="filter-input">
+              <option value="">All Genders</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
             </select>
           </div>
 

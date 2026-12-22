@@ -36,7 +36,116 @@ function formatDate(date) {
 // 4. Update the stat cards with the summary data
 // =============================================================
 async function loadSummary() {
-// TODO: Students to implement this function  
+  const message = document.getElementById("message");
+
+  // Get data from form 
+  const filters = {
+    gender: document.getElementById("genderFilter").value,
+    dobStart: document.getElementById("startDateDOB").value,
+    dobEnd: document.getElementById("endDateDOB").value,
+
+    orderDateStart: document.getElementById("startDate").value,
+    orderDateEnd: document.getElementById("endDate").value,
+
+    status: document.getElementById("statusFilter").value,
+
+    quantityMin: document.getElementById("minQuantity").value,
+    quantityMax: document.getElementById("maxQuantity").value,
+
+    country: document.getElementById("country").value.trim(),
+    productType: document.getElementById("productCategory").value,
+
+    sortBy: document.getElementById("sortBy").value,
+    sortOrder: document.getElementById("sortOrder").value
+  };
+
+  const params = new URLSearchParams();
+
+  if (filters.gender !== "") {
+    params.append("gender", filters.gender);
+  }
+
+  if (filters.dobStart !== "") {
+    params.append("dobStart", filters.dobStart);
+  }
+
+  if (filters.dobEnd !== "") {
+    params.append("dobEnd", filters.dobEnd);
+  }
+
+  if (filters.orderDateStart !== "") {
+    params.append("orderDateStart", filters.orderDateStart);
+  }
+
+  if (filters.orderDateEnd !== "") {
+    params.append("orderDateEnd", filters.orderDateEnd);
+  }
+
+  if (filters.status !== "") {
+    params.append("status", filters.status);
+  }
+
+  if (filters.quantityMin !== "") {
+    params.append("quantityMin", filters.quantityMin);
+  }
+
+  if (filters.quantityMax !== "") {
+    params.append("quantityMax", filters.quantityMax);
+  }
+
+  if (filters.country !== "") {
+    params.append("country", filters.country);
+  }
+
+  if (filters.productType !== "") {
+    params.append("productType", filters.productType);
+  }
+
+  params.append("sortBy", filters.sortBy);
+  params.append("sortOrder", filters.sortOrder);
+
+  const token = localStorage.getItem("token");
+
+  try {
+    const response = await fetch(
+      `/api/admin?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (response.ok || result.success) {
+      // Display data
+      renderTable(result.data);
+      updateStatCards(result.data);
+
+      // Show success message
+      showMessage(
+        message,
+        `Successfully loaded ${result.data.length} records.`,
+        "success"
+      );
+    }
+
+
+  } catch (error) {
+    console.error(error);
+    clearTable();
+
+    // show error message
+    showMessage(
+      message,
+      error.message || "Unable to load sales order summary.",
+      "error"
+    );
+
+  }
+
 }
 
 // =============================================================
@@ -44,10 +153,49 @@ async function loadSummary() {
 // This function should:
 // 1. Accept an array of rows as a parameter
 // 2. Loop through the rows and generate HTML table rows
-// 3. Dispaly the rows in the table body
+// 3. Display the rows in the table body
 // =============================================================
 function renderTable(rows) {
-// TODO: Students to implement this function
+
+  if (rows.length == 0) {
+    // Display no rows message
+    document.getElementById("summaryTableBody").innerHTML = `
+      <tr>
+        <td>No rows returned</td>
+      </tr>
+    `;
+    return;
+  }
+
+  let tempHTML = "";
+
+  for (let i = 0; i <  rows.length; i++) {
+    console.log(rows[i])
+
+    const orderDate = new Date(rows[i].orderDatetime);
+  
+    tempHTML += `
+      <tr>
+        <td>${rows[i].saleOrderId}</td>
+        <td>${orderDate.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        })}</td>
+        <td>${rows[i].username || "-"}</td>
+        <td>${rows[i].gender || "-"}</td>
+        <td>${rows[i].productName || "-"}</td>
+        <td>${rows[i].productType || "-"}</td>
+        <td>${rows[i].quantity}</td>
+        <td>${rows[i].unitPrice}</td>
+        <td>$${rows[i].totalAmount}</td>
+        <td>${rows[i].status || "-"}</td>
+      </tr>
+    `;
+  }
+
+  document.getElementById("summaryTableBody").innerHTML = tempHTML;
+
 }
 
 // =============================================================
@@ -59,7 +207,69 @@ function renderTable(rows) {
 // 3. Display the values in the stat cards
 // =============================================================
 function updateStatCards(rows) {
-// TODO: Students to implement this function
+
+  if (rows.length == 0) {
+    document.getElementById("statTotalOrders").textContent = "-";
+
+    document.getElementById("statTotalRevenue").textContent = "-";
+
+    document.getElementById("statTotalCustomers").textContent = "-";
+
+    document.getElementById("statAvgOrder").textContent = "-";
+
+
+    return;
+  }
+
+  // Data returned 
+  let data = {
+    totalOrder: rows[0].totalOrders, 
+    totalRevenue: rows[0].totalRevenue, 
+    numCustomers: rows[0].numCustomers
+  }
+
+  console.log(rows);
+  console.log(data);
+
+  let totalOrders = 0;
+  let totalRevenue = 0;
+  let totalCustomers = 0;
+  let avgOrderValue = 0;
+  let orderIDs = [];
+  let customerUsernames = [];
+
+  for (let i = 0; i < rows.length; i++) {
+
+    // Only count order id when not already counted
+    if (!orderIDs.includes(rows[i].saleOrderId)) {
+      orderIDs.push(rows[i].saleOrderId);
+      totalOrders++;
+    }
+
+    // Calculate total revenue
+    totalRevenue += Number(rows[i].totalAmount);
+
+    // Calculate total customers that haven't been counted
+    if (!customerUsernames.includes(rows[i].username)) {
+      customerUsernames.push(rows[i].username);
+      totalCustomers++;
+    }
+  }
+
+  // Average order value 
+  if (totalOrders > 0) {
+    avgOrderValue = totalRevenue / totalOrders;
+  }
+
+  // Display values
+  document.getElementById("statTotalOrders").textContent = totalOrders;
+
+  document.getElementById("statTotalRevenue").textContent = "$" + totalRevenue.toFixed(2);
+
+  document.getElementById("statTotalCustomers").textContent = totalCustomers;
+
+  document.getElementById("statAvgOrder").textContent = "$" + avgOrderValue.toFixed(2);
+
 }
 
 function clearTable() {
@@ -90,14 +300,21 @@ function resetFilters() {
 
   document.getElementById("startDate").value = formatDate(sixMonthsAgo);
   document.getElementById("endDate").value = formatDate(today);
+  document.getElementById("startDateDOB").value = "";
+  document.getElementById("endDateDOB").value = "";
   document.getElementById("productCategory").value = "";
-  document.getElementById("sortBy").value = "order_date";
+  document.getElementById("minQuantity").value = "";
+  document.getElementById("maxQuantity").value = "";
+  document.getElementById("country").value = "";
   document.getElementById("genderFilter").value = "";
   document.getElementById("statusFilter").value = "";
+  document.getElementById("sortBy").value = "order_date";
+  document.getElementById("sortOrder").value = "DESC";
 
   clearTable();
   document.getElementById("message").className = "message hidden";
 }
+
 
 // =============================================================
 // TODO: Implement this function to export the table as CSV

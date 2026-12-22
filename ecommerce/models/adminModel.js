@@ -6,7 +6,24 @@ module.exports.getSaleOrderSummary = function getSaleOrderSummary(
     quantityMin, quantityMax, country, productType, sortBy, sortOrder) {
 
     const sql = `
-        SELECT *
+        SELECT 
+            sale_order_id,
+            order_datetime::TEXT,
+            username,
+            gender,
+            product_name,
+            product_type,
+            quantity,
+            unit_price,
+            total_amount,
+            status,
+            total_orders,
+            total_revenue,
+            num_customers,
+            avg_order_value,
+            top_product_quantity_sold,
+            age_group,
+            age_group_total_spending 
         FROM get_sale_order_summary(
             filter_member_gender => $1,
             filter_member_dob_start => $2,
@@ -31,4 +48,3 @@ module.exports.getSaleOrderSummary = function getSaleOrderSummary(
     });
 };
 
-module.exports = { getSaleOrderSummary };
