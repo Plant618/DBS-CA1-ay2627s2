@@ -120,9 +120,11 @@ async function loadSummary() {
     const result = await response.json();
 
     if (response.ok || result.success) {
+
       // Display data
       renderTable(result.data);
       updateStatCards(result.data);
+      loadTop3Products(result.data);
 
       // Show success message
       showMessage(
@@ -336,3 +338,55 @@ function logout() {
   localStorage.clear();
   window.location.href = "/auth/login";
 }
+
+function loadTop3Products(rows) {
+  if (rows.length == 0) {
+    return;
+  }
+
+  const topProducts = document.getElementById("topProducts");
+  let tempHTML = "";
+  let products = [];
+  let productName = [];
+
+  for (let i = 0; i < rows.length; i++) {
+
+    // Add to products if not already added and is a top 3 product
+    if (rows[i].topProductQuantitySold != null && !productName.includes(rows[i].productName)) {
+      products.push({
+          productName: rows[i].productName,
+          quantitySold: Number(rows[i].topProductQuantitySold)
+      });    
+
+      productName.push(rows[i].productName);
+    }
+  }
+
+  // Sort products by quantity sold 
+  products.sort(function(a, b) {
+      return b.quantitySold - a.quantitySold;
+  });
+
+  // Display top 3 products 
+  for (let i = 0; i < products.length && i < 3; i++) {
+
+    tempHTML += `
+        <div class="top-product-item">
+            <div class="top-product-info">
+                <span class="product-rank">#${i + 1}</span>
+                <span class="product-name">
+                    ${products[i].productName}
+                </span>
+            </div>
+
+            <span class="product-quantity">
+                ${products[i].quantitySold} sold
+            </span>
+        </div>
+    `;
+  }
+
+  topProducts.innerHTML = tempHTML;
+
+}
+
