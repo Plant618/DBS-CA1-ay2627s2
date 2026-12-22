@@ -125,6 +125,7 @@ async function loadSummary() {
       renderTable(result.data);
       updateStatCards(result.data);
       loadTop3Products(result.data);
+      loadAgeGroupData(result.data);
 
       // Show success message
       showMessage(
@@ -390,3 +391,97 @@ function loadTop3Products(rows) {
 
 }
 
+function loadAgeGroupData(rows) {
+  const ageGroupSummary = document.getElementById("ageGroupSummary");
+
+  let tempHTML = "";
+  let ageGroups = [];
+  let totalSpending = 0;
+
+  if (rows.length == 0) {
+      return;
+  }
+
+  // Get unique age groups
+  for (let i = 0; i < rows.length; i++) {
+      if (
+          rows[i].ageGroup != null &&
+          !ageGroups.includes(rows[i].ageGroup)
+      ) {
+          ageGroups.push(rows[i].ageGroup);
+      }
+  }
+
+  // Calculate total spending across unique age groups
+  for (let i = 0; i < ageGroups.length; i++) {
+      let groupData = rows.find(function(row) {
+          return row.ageGroup === ageGroups[i];
+      });
+
+      totalSpending += Number(groupData.ageGroupTotalSpending);
+  }
+
+  // Display each age group
+  for (let i = 0; i < ageGroups.length; i++) {
+
+    let customerIDs = [];
+    let totalCustomers = 0;
+
+    let groupData = rows.find(function(row) {
+        return row.ageGroup === ageGroups[i];
+    });
+
+    // Count unique customers
+    for (let j = 0; j < rows.length; j++) {
+
+        if (rows[j].ageGroup === ageGroups[i]) {
+
+            if (
+                rows[j].username != null &&
+                !customerIDs.includes(rows[j].username)
+            ) {
+                customerIDs.push(rows[j].username);
+                totalCustomers++;
+            }
+        }
+    }
+
+    let spending = Number(groupData.ageGroupTotalSpending);
+
+    let percentage = totalSpending > 0
+        ? (spending / totalSpending) * 100
+        : 0;
+
+    tempHTML += `
+        <div class="age-group-item">
+
+            <div class="age-group-header">
+                <span class="age-group-name">
+                    ${ageGroups[i]}
+                </span>
+
+                <span class="age-group-spending">
+                    $${spending.toFixed(2)}
+                </span>
+            </div>
+
+            <div class="age-group-customers">
+                👤 ${totalCustomers} customers
+            </div>
+
+            <div class="age-group-progress">
+                <div class="age-group-progress-bar"
+                      style="width: ${percentage}%">
+                </div>
+            </div>
+
+            <div class="age-group-percentage">
+                ${percentage.toFixed(1)}% of total spending
+            </div>
+
+        </div>
+    `;
+  }
+
+  ageGroupSummary.innerHTML = tempHTML;
+}
