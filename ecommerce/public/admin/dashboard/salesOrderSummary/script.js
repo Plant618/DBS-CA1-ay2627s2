@@ -328,7 +328,77 @@ function resetFilters() {
 // 3. Trigger a file download
 // =============================================================
 function exportCSV() {
-// Optional: Students to implement this function 
+
+  let data = '';
+
+  // Read table rows from HTML table
+  let tableBody = document.getElementById('summaryTableBody');
+  let table = document.getElementById('summaryTable');
+
+  // Get all <tr></tr>
+  let rows = tableBody.querySelectorAll('tr');
+
+  if (rows.length == 1) {
+    console.log("No data to export");
+    alert("No data to export.");
+    return;
+  }
+
+  let headers = table.querySelectorAll('thead th');
+
+  // Loop through to get headers
+  for (let i = 0; i < headers.length; i++) {
+
+    // If not last row add ","
+    if (i + 1 < headers.length) {
+      data += headers[i].textContent + ',';
+
+    // If last row don't add ","
+    } else {
+      data += headers[i].textContent;
+
+    }
+  }
+  
+  // new line
+  data += '\n';
+
+  // Loop through rows to get data
+  for (let i = 0; i < rows.length; i++) {
+
+    // Get all <th></th> / <td></td> 
+    let currCols = rows[i].querySelectorAll('td');
+    let currData = '';
+
+    for (let j = 0; j < currCols.length; j++) {
+
+      // If not last row add ","
+      if (j + 1 < currCols.length) {
+        currData += currCols[j].textContent + ',';
+
+      // If last row don't add ","
+      } else {
+        currData += currCols[j].textContent;
+
+      }
+
+    }
+
+    data += currData;
+
+    // new line
+    data += '\n';
+  }
+
+  console.log('Export data:\n' + data);
+
+  // Trigger download 
+  const link = document.createElement('a');
+  link.href = 'data:text/csv;charset=utf-8,' + encodeURI(data);
+  // open in new tab
+  link.target = '_blank';
+  link.download = 'data.csv';
+  link.click();
 }
 
 function showMessage(el, msg, type) {
