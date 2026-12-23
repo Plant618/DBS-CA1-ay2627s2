@@ -126,6 +126,7 @@ async function loadSummary() {
       updateStatCards(result.data);
       loadTop3Products(result.data);
       loadAgeGroupData(result.data);
+      loadCustomerAverageOrder(result.data);
 
       // Show success message
       showMessage(
@@ -424,7 +425,7 @@ function loadAgeGroupData(rows) {
   // Display each age group
   for (let i = 0; i < ageGroups.length; i++) {
 
-    let customerIDs = [];
+    let customerUsername = [];
     let totalCustomers = 0;
 
     let groupData = rows.find(function(row) {
@@ -438,9 +439,9 @@ function loadAgeGroupData(rows) {
 
             if (
                 rows[j].username != null &&
-                !customerIDs.includes(rows[j].username)
+                !customerUsername.includes(rows[j].username)
             ) {
-                customerIDs.push(rows[j].username);
+                customerUsername.push(rows[j].username);
                 totalCustomers++;
             }
         }
@@ -484,4 +485,50 @@ function loadAgeGroupData(rows) {
   }
 
   ageGroupSummary.innerHTML = tempHTML;
+}
+
+function loadCustomerAverageOrder(rows) {
+  const customerAverageOrder = document.getElementById("customerAverageOrder");
+  let tempHTML = `
+    <table class="customer-average-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Gender</th>
+                <th>Age Group</th>
+                <th>Average Order Value</th>
+            </tr>
+        </thead>
+        <tbody>
+  `;  
+  let customerUsername = [];
+
+  if (rows.length == 0) {
+    return;
+  }
+
+  for (let i = 0; i < rows.length; i++) {
+
+    // Display each customer only once
+    if (!customerUsername.includes(rows[i].username)) {
+
+        customerUsername.push(rows[i].username);
+
+        tempHTML += `
+            <tr>
+                <td>${rows[i].username}</td>
+                <td>${rows[i].gender}</td>
+                <td>${rows[i].ageGroup}</td>
+                <td>$${Number(rows[i].avgOrderValue).toFixed(2)}</td>
+            </tr>
+        `;
+    }
+  }
+
+  tempHTML += `
+          </tbody>
+      </table>
+  `;
+
+  customerAverageOrder.innerHTML = tempHTML;
 }

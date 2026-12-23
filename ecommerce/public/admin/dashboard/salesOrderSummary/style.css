@@ -701,12 +701,73 @@ body {
     text-align: right;
 }
 
+/* Make the customer average card span the full grid width */
+.full-width-card {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+/* Customer average list */
+.customer-average-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.customer-average-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.customer-average-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Username, gender and age group on the same line */
+.customer-average-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.customer-average-username {
+    font-weight: 700;
+    color: #1a1a2e;
+    font-size: 0.95rem;
+}
+
+.customer-average-details {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.customer-average-value {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #2c7a7b;
+    white-space: nowrap;
+}
+
 @media (max-width: 480px) {
-    .age-group-item {
+    .customer-average-item {
         padding: 14px;
     }
 
-    .age-group-spending {
-        font-size: 0.88rem;
+    .customer-average-info {
+        gap: 6px;
+    }
+
+    .customer-average-details {
+        font-size: 0.78rem;
     }
 }
