@@ -3,7 +3,7 @@ const router = express.Router();
 const reviewController = require("../controllers/reviewController");
 const { verifyToken } = require("../middleware/auth");
 
-router.get("/", verifyToken, reviewController.getAllReviews);
+router.get("/", verifyToken, reviewController.getReviews);
 router.post("/", verifyToken, reviewController.createReviews);
 router.put("/", verifyToken, reviewController.updateReviews);
 router.delete("/", verifyToken, reviewController.deleteReviews);

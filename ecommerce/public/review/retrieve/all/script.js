@@ -7,17 +7,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const username = localStorage.getItem("username") || "User";
     document.getElementById("navUsername").textContent = username;
-
-    // Fetch all reviews 
-    const reviews = await getReviews(token);
-
-    // Filter by current member
     const currMemberId = localStorage.getItem("memberId");
 
-    let filteredReviews = filterReviews(reviews, currMemberId)
+    // Fetch all reviews 
+    const reviews = await getReviews(token, currMemberId);
 
     // Display the reviews 
-    displayReviews(filteredReviews);
+    displayReviews(reviews);
 
 });
 
@@ -33,9 +29,9 @@ function logout() {
 	window.location.href = "/auth/login";
 }
 
-async function getReviews(token) {
+async function getReviews(token, currMemberId) {
     try {
-		const url = "/api/review";
+		const url = `/api/review?member_id=${currMemberId}`;
 
         const response = await fetch(url, {
             headers: { Authorization: `Bearer ${token}` },
@@ -48,7 +44,7 @@ async function getReviews(token) {
 
         } else {
         	// Show error message
-            showToast(result.error || "Failed to fetch review.", "error");
+            showToast(results.error || results.message || "Failed to fetch review.", "error");
         }
 
     } catch (err) {
@@ -177,6 +173,3 @@ function displayReviews(reviews) {
 
 }
 
-function filterReviews(reviews, memberId) {
-    return reviews.filter(review => review.memberId == memberId);
-}

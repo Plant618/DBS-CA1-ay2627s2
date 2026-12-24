@@ -11,7 +11,7 @@ const { query } = require("../config/database");
 //     });
 // };
 
-module.exports.getAllReviews = function getAllReviews() {
+module.exports.getReviews = function getReviews(member_id) {
     // ::TEXT - To cast as string (so it doesn't get affected by database.js config)
     const sql = `
         SELECT
@@ -22,10 +22,10 @@ module.exports.getAllReviews = function getAllReviews() {
             rating,
             text,
             last_updated::TEXT AS last_updated
-        FROM get_reviews()
+        FROM get_reviews($1)
     `;
 
-    return query(sql).then(result => {
+    return query(sql, [member_id]).then(result => {
         return result.rows;
     });
 };

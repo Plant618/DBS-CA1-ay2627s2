@@ -1,12 +1,14 @@
 const reviewModel = require("../models/reviewModel");
 
 // ----------------------------------------------------
-// Get all reviews
+// Get reviews
 // ----------------------------------------------------
 
-module.exports.getAllReviews = async (req, res) => {
+module.exports.getReviews = async (req, res) => {
     try {
-        const review = await reviewModel.getAllReviews();
+        let member_id = Number(req.query.member_id);
+
+        const review = await reviewModel.getReviews(member_id);
         res.status(200).json({ success: true, review });
 
     } catch (err) {
