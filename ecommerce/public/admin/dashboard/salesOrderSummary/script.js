@@ -340,7 +340,11 @@ function exportCSV() {
 
   if (rows.length == 1) {
     console.log("No data to export");
-    alert("No data to export.");
+    showMessage(
+        message,
+        `No data to export`,
+        "error"
+    );
     return;
   }
 
